@@ -1,0 +1,19 @@
+{
+  "label": "Login Button",
+  "selector": "button[type='submit']",
+  "error": "Locator.click: Timeout 30000ms exceeded.",
+  "errorStack": "Error: Locator.click: Timeout 30000ms exceeded.\n    at ...",
+  "dom": "<html>...<button type=\"submit\" data-testid=\"login-btn\">Login</button>...</html>",
+  "url": "https://example.com/login",
+  "timestamp": "2024-01-15T10:30:00.000Z",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "suggestions": [
+    "Check if the element selector has changed",
+    "Verify the element exists in the DOM",
+    "Consider using more stable selectors (data-testid, role, etc.)",
+    "Check if the page structure has changed"
+  ]
+}

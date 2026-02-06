@@ -1,0 +1,30 @@
+{
+  "name": "playwright-auto-healing-agent",
+  "version": "1.0.0",
+  "description": "Playwright test automation with Cursor AI auto-healing capabilities",
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "test:ui": "playwright test --ui",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "test:report": "playwright show-report",
+    "heal": "node scripts/heal.js",
+    "heal:standard": "echo 'Run tests, then ask Cursor: \"Heal the failure reported in healing-report.json\"'",
+    "heal:mcp": "node scripts/heal.js",
+    "heal:ci": "node scripts/auto-heal-ci.js",
+    "setup:mcp": "echo 'See MCP-SETUP.md for MCP Playwright configuration instructions'"
+  },
+  "keywords": [
+    "playwright",
+    "testing",
+    "auto-healing",
+    "cursor",
+    "ai"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.40.0"
+  }
+}

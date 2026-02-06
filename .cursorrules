@@ -1,0 +1,60 @@
+# Playwright Self-Healing Instructions
+
+When you see a failure in 'healing-report.json':
+1. Read the DOM snippet and the failed locator provided.
+2. Analyze the current HTML to find the correct element.
+3. Update the corresponding locator in 'selectors.js' with the fix.
+4. Run 'npx playwright test' to verify the fix.
+
+## Auto-Healing Workflow
+
+1. **Failure Detection**: When a test fails, the auto-healer captures:
+   - The element label/description
+   - The error message
+   - The DOM snapshot (full page or relevant snippet)
+   - Timestamp
+   - Page URL and viewport information
+
+2. **Healing Process** (Standard):
+   - Read `healing-report.json` to understand the failure
+   - Analyze the DOM structure to find the correct selector
+   - Update the selector in `selectors.js` or the test file
+   - Ensure the new selector is more robust (prefer data-testid, stable attributes)
+   - Verify the fix by running the test again
+
+3. **Healing Process** (With MCP Playwright - Enhanced):
+   - Read `healing-report.json` to understand the failure
+   - **Use MCP Playwright tools to**:
+     - Open a browser and navigate to the URL from the failure report
+     - Take a snapshot of the current page state
+     - Inspect the live DOM structure
+     - Test potential selectors in real-time using MCP browser tools
+     - Take screenshots if needed for visual debugging
+   - Find the correct selector by testing it live in the browser
+   - Update the selector in `selectors.js` with the verified working selector
+   - Optionally re-run the test using MCP or standard Playwright
+
+4. **MCP Playwright Integration**:
+   - When MCP Playwright is available, prefer using it for interactive healing
+   - Use MCP tools like `browser_navigate`, `browser_snapshot`, `browser_click` to test selectors
+   - This provides real-time validation before updating selectors.js
+   - MCP allows you to see the actual page state, not just static DOM snapshots
+
+5. **Selector Best Practices**:
+   - Prefer `data-testid` attributes when available
+   - Use stable attributes (id, name) over dynamic ones (class names with hashes)
+   - Avoid overly specific CSS selectors that break easily
+   - Use Playwright's recommended locators (getByRole, getByText, etc.)
+   - Test selectors in the live browser when using MCP
+
+6. **When Healing**:
+   - Don't just fix the immediate issue - make the selector more resilient
+   - Consider if the element structure changed and update accordingly
+   - Add comments explaining why a particular selector was chosen
+   - If the element truly doesn't exist, suggest updating the test expectations
+   - When using MCP, verify the selector works in the live browser before updating
+
+7. **MCP-Enhanced Healing Commands**:
+   - "Heal the failure in healing-report.json using MCP Playwright"
+   - "Use MCP to open the failing page and find the correct selector"
+   - "Navigate to [URL] with MCP, inspect the [element], and update selectors.js"
